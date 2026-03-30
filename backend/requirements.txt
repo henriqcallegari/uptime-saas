@@ -1,0 +1,17 @@
+fastapi
+starlette==0.37.2
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+python-dotenv
+python-jose
+redis
+python-multipart
+jinja2
+
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+
+pydantic[email]
+email-validator
+httpx

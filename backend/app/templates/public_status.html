@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Status Page</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 10px;
+    width: 340px;
+}
+
+.timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.dot {
+    width: 4px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.up { background: #22c55e; }
+.down { background: #ef4444; }
+.none { background: #475569; }
+
+.inc {
+    text-align: left;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.sla {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Status dos Serviços</h1>
+
+<div class="container">
+
+{% for monitor in monitores %}
+<div class="card">
+
+<h2>{{ monitor.name }}</h2>
+<p style="color:#94a3b8">{{ monitor.url }}</p>
+
+{% if monitor.status %}
+<div style="color:#22c55e;font-weight:bold">● ONLINE</div>
+{% else %}
+<div style="color:#ef4444;font-weight:bold">● OFFLINE</div>
+{% endif %}
+
+<p>Uptime: {{ monitor.uptime }}%</p>
+<p>Resposta: {{ monitor.response }} ms</p>
+
+<div class="sla">
+SLA mês: {{ monitor.sla }}%
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline">
+{% for bloco in monitor.timeline %}
+<div class="dot {{ bloco }}"></div>
+{% endfor %}
+</div>
+
+<!-- INCIDENTES -->
+<div class="inc">
+<strong>Incidentes recentes</strong>
+
+{% if monitor.incidentes %}
+<ul>
+{% for inc in monitor.incidentes %}
+<li>
+{{ inc.started_at.strftime("%d/%m %H:%M") }}
+→
+{% if inc.ended_at %}
+{{ inc.ended_at.strftime("%d/%m %H:%M") }}
+({{ (inc.ended_at - inc.started_at) }})
+{% else %}
+Em andamento
+{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p style="color:#64748b">Nenhum incidente recente</p>
+{% endif %}
+
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>
